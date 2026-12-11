@@ -103,3 +103,17 @@
   border-color: #ffffff;
   border-style: solid;
 }
+
+/* Etapa 10: rândul cu bifa „Finalizată”, pe o singură linie */
+.form .checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: #111;
+}

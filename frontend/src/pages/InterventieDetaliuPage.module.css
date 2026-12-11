@@ -33,3 +33,34 @@
 .fields dd {
   margin: 0;
 }
+
+/* Etapa 10: butoanele de sub detalii și butonul de anulare */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cancel {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cancel:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+:global(.dark-theme) .cancel {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+:global(.dark-theme) .cancel:hover {
+  background: rgba(255, 255, 255, 0.08);
+}

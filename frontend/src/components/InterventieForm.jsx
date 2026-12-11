@@ -1,19 +1,28 @@
 import { useState } from "react";
+import { TIPURI_INTERVENTIE } from "../constants.js";
 import styles from "./InterventieForm.module.css";
 
-// Categoriile adaptate la funcția ta getZonaInterventiei
-const CATEGORII = [
-  { value: "motor", label: "Compartiment Motor & Mecanică" },
-  { value: "roti_suspensie", label: "Roți, Frâne & Suspensie" },
-  { value: "electrica", label: "Instalație Electrică & Diagnoză" },
-];
-
 const TITLU_MAX = 100;
+const GOL = {
+  titlu: "",
+  eticheta: "mentenanta",
+  categorie_id: null,
+  stare: false,
+};
 
-export default function InterventieForm({ onAdd }) {
-  // Formular controlat: state-ul React dictează ce apare în câmpuri
-  const [titlu, setTitlu] = useState("");
-  const [categorie, setCategorie] = useState("motor");
+// Folosit și la adăugare (pagina cu lista), și la editare (pagina de detaliu).
+export default function InterventieForm({
+  categorii = [],
+  initial = GOL,
+  onSubmit,
+  submitLabel = "Adaugă în jurnal",
+  resetDupaSalvare = true,
+  arataStatus = false,
+}) {
+  const [titlu, setTitlu] = useState(initial.titlu);
+  const [eticheta, setEticheta] = useState(initial.eticheta);
+  const [categorieId, setCategorieId] = useState(initial.categorie_id);
+  const [stare, setStare] = useState(initial.stare);
   const [eroare, setEroare] = useState("");
   const [trimite, setTrimite] = useState(false);
 
@@ -25,7 +34,7 @@ export default function InterventieForm({ onAdd }) {
   }
 
   async function handleSubmit(e) {
-    e.preventDefault(); // Oprește reîncărcarea paginii[cite: 16]
+    e.preventDefault();
 
     const mesaj = valideaza();
     if (mesaj) {
@@ -37,11 +46,19 @@ export default function InterventieForm({ onAdd }) {
     setTrimite(true);
 
     try {
-      // Formularul doar trimite datele mai departe către App.jsx[cite: 16]
-      await onAdd({ titlu: titlu.trim(), categorie, stare: false });
-      // Golește câmpurile doar dacă salvarea a reușit pe server[cite: 16]
-      setTitlu("");
-      setCategorie("motor");
+      await onSubmit({
+        titlu: titlu.trim(),
+        eticheta,
+        categorie_id: categorieId,
+        stare,
+      });
+
+      if (resetDupaSalvare) {
+        setTitlu(GOL.titlu);
+        setEticheta(GOL.eticheta);
+        setCategorieId(GOL.categorie_id);
+        setStare(GOL.stare);
+      }
     } catch (err) {
       setEroare(err.message);
     } finally {
@@ -67,17 +84,48 @@ export default function InterventieForm({ onAdd }) {
       <label>
         Tip lucrare
         <select
-          value={categorie}
-          onChange={(e) => setCategorie(e.target.value)}
-          data-testid="form-categorie"
+          value={eticheta}
+          onChange={(e) => setEticheta(e.target.value)}
+          data-testid="form-eticheta"
         >
-          {CATEGORII.map((c) => (
-            <option key={c.value} value={c.value}>
-              {c.label}
+          {TIPURI_INTERVENTIE.map((t) => (
+            <option key={t.value} value={t.value}>
+              {t.label}
             </option>
           ))}
         </select>
       </label>
+
+      <label>
+        Categorie
+        {/* valorile din select sunt text; se convertesc înapoi în număr sau null */}
+        <select
+          value={categorieId ?? ""}
+          onChange={(e) =>
+            setCategorieId(e.target.value === "" ? null : Number(e.target.value))
+          }
+          data-testid="form-categorie_id"
+        >
+          <option value="">Fără categorie</option>
+          {categorii.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.nume}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      {arataStatus && (
+        <label className={styles.checkbox}>
+          <input
+            type="checkbox"
+            checked={stare}
+            onChange={(e) => setStare(e.target.checked)}
+            data-testid="form-stare"
+          />
+          Finalizată
+        </label>
+      )}
 
       {eroare && (
         <p className="error" data-testid="form-error">
@@ -86,7 +134,7 @@ export default function InterventieForm({ onAdd }) {
       )}
 
       <button type="submit" disabled={trimite} data-testid="form-submit">
-        {trimite ? "Se salvează..." : "Adaugă în jurnal"}
+        {trimite ? "Se salvează..." : submitLabel}
       </button>
     </form>
   );

@@ -1,11 +1,18 @@
 import { useState, useEffect } from "react";
-import { getInterventii, updateInterventie, deleteInterventie, createInterventie } from "../api.js";
+import {
+  getInterventii,
+  getCategorii,
+  updateInterventie,
+  deleteInterventie,
+  createInterventie,
+} from "../api.js";
 import InterventieList from "../components/InterventieList.jsx";
 import InterventieForm from "../components/InterventieForm.jsx";
 import styles from "./InterventiiPage.module.css";
 
 export default function InterventiiPage() {
   const [interventii, setInterventii] = useState([]);
+  const [categorii, setCategorii] = useState([]);
   const [eroare, setEroare] = useState(null);
   const [loading, setLoading] = useState(true);
   const [zonaSelectata, setZonaSelectata] = useState(null);
@@ -14,21 +21,32 @@ export default function InterventiiPage() {
     let ignore = false;
     async function load() {
       try {
-        const data = await getInterventii();
-        if (!ignore) setInterventii(data);
+        // cele două cereri pleacă în paralel
+        const [dateInterventii, dateCategorii] = await Promise.all([
+          getInterventii(),
+          getCategorii(),
+        ]);
+        if (!ignore) {
+          setInterventii(dateInterventii);
+          setCategorii(dateCategorii);
+        }
       } catch {
-        if (!ignore) setEroare("Nu s-a putut stabili conexiunea cu baza de date a garajului.");
+        if (!ignore) {
+          setEroare("Nu s-a putut stabili conexiunea cu baza de date a garajului.");
+        }
       } finally {
         if (!ignore) setLoading(false);
       }
     }
     load();
-    return () => { ignore = true; };
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   async function handleAdd(interventieNoua) {
     const creat = await createInterventie(interventieNoua);
-    setInterventii((prev) => [...prev, creat]);
+    setInterventii((prev) => [creat, ...prev]); // cele mai noi primele, ca la server
   }
 
   const handleToggle = async (id) => {
@@ -54,26 +72,9 @@ export default function InterventiiPage() {
     }
   };
 
-  const getZonaInterventiei = (item) => {
-    const text = (item.titlu + " " + (item.categorie || "")).toLowerCase();
-    if (text.includes("fran") || text.includes("echilibrar") || text.includes("disc") || text.includes("placut") || text.includes("rot") || text.includes("anvelop") || text.includes("jant") || text.includes("rulment") || text.includes("suspensi") || text.includes("articulati") || text.includes("amortizor") || text.includes("brat") || text.includes("arc") || text.includes("bielet") || text.includes("directie") || text.includes("geometrie")) {
-      return "roti_suspensie";
-    }
-    if (text.includes("baterie") || text.includes("alternator") || text.includes("senzor") || text.includes("vcds") || text.includes("diagnoza") || text.includes("bec") || text.includes("sigurant") || text.includes("cabl") || text.includes("electr")) {
-      return "electrica";
-    }
-    return "motor";
-  };
-
   const interventiiFiltrate = zonaSelectata
-    ? interventii.filter((item) => getZonaInterventiei(item) === zonaSelectata)
-    : [];
-
-  const labelsZone = {
-    motor: "Compartiment Motor & Mecanică",
-    roti_suspensie: "Roți, Frâne & Suspensie",
-    electrica: "Instalație Electrică & Diagnoză",
-  };
+    ? interventii.filter((item) => item.categorie_nume === zonaSelectata)
+    : interventii;
 
   const totalInterventii = interventii.length;
   const interventiiCompletate = interventii.filter((item) => item.stare).length;
@@ -85,67 +86,93 @@ export default function InterventiiPage() {
         <div className={styles.intro}>
           <h2>ADAUGĂ INTERVENȚIE</h2>
         </div>
-        <InterventieForm onAdd={handleAdd} />
+        <InterventieForm categorii={categorii} onSubmit={handleAdd} />
       </section>
 
       <section className="panel">
-        {loading && <p className="info" data-testid="loading">Se deschide manualul de service...</p>}
-        {eroare && <div className="error" data-testid="error">{eroare}</div>}
+        {loading && (
+          <p className="info" data-testid="loading">
+            Se deschide manualul de service...
+          </p>
+        )}
+        {eroare && (
+          <div className="error" data-testid="error">
+            {eroare}
+          </div>
+        )}
 
         {!loading && (
-          zonaSelectata === null ? (
+          <div>
             <div className={styles.dashboardView}>
               <div className={styles.intro}>
                 <h2>PANOU DE CONTROL SERVICE</h2>
-                <p className={styles.subtitle}>Selectați secțiunea dorită pentru a vizualiza lucrările efectuate:</p>
+                <p className={styles.subtitle}>
+                  Total intervenții: <strong>{totalInterventii}</strong> (✅ Finalizate:{" "}
+                  <strong>{interventiiCompletate}</strong> | ⏳ În așteptare:{" "}
+                  <strong>{interventiiInDerulare}</strong>)
+                </p>
               </div>
 
               <div className={styles.dashboardGrid}>
-                <div className={styles.dashboardCard} onClick={() => setZonaSelectata("motor")}>
+                <div
+                  className={styles.dashboardCard}
+                  onClick={() =>
+                    setZonaSelectata(zonaSelectata === "Motor" ? null : "Motor")
+                  }
+                >
                   <div className={styles.cardIcon}>⚙️</div>
                   <h3>Compartiment Motor</h3>
-                  <p>Intervenții mecanice, distribuție, ulei, bujii, etanșare și ansamblu motor.</p>
-                  <span className={styles.cardAction}>Accesează fișa →</span>
+                  <span className={styles.cardAction}>
+                    {zonaSelectata === "Motor" ? "Arată toate" : "Filtrează →"}
+                  </span>
                 </div>
 
-                <div className={styles.dashboardCard} onClick={() => setZonaSelectata("roti_suspensie")}>
+                <div
+                  className={styles.dashboardCard}
+                  onClick={() =>
+                    setZonaSelectata(zonaSelectata === "Roți" ? null : "Roți")
+                  }
+                >
                   <div className={styles.cardIcon}>🛑</div>
                   <h3>Roți, Frâne & Suspensie</h3>
-                  <p>Discuri, plăcuțe, anvelope, geometria, bascule, amortizoare și tren de rulare.</p>
-                  <span className={styles.cardAction}>Accesează fișa →</span>
+                  <span className={styles.cardAction}>
+                    {zonaSelectata === "Roți" ? "Arată toate" : "Filtrează →"}
+                  </span>
                 </div>
 
-                <div className={styles.dashboardCard} onClick={() => setZonaSelectata("electrica")}>
+                <div
+                  className={styles.dashboardCard}
+                  onClick={() =>
+                    setZonaSelectata(zonaSelectata === "Electrică" ? null : "Electrică")
+                  }
+                >
                   <div className={styles.cardIcon}>🔋</div>
                   <h3>Instalație Electrică</h3>
-                  <p>Diagnoză VCDS, senzori, baterie, alternator, cablaje și elemente de iluminat.</p>
-                  <span className={styles.cardAction}>Accesează fișa →</span>
-                </div>
-              </div>
-
-              <div className={styles.footerNote}>
-                Total intervenții înregistrate: <strong>{totalInterventii}</strong>
-                <div className={styles.statsSub}>
-                  ✅ Finalizate: <strong>{interventiiCompletate}</strong>  |  ⏳ În așteptare: <strong>{interventiiInDerulare}</strong>
+                  <span className={styles.cardAction}>
+                    {zonaSelectata === "Electrică" ? "Arată toate" : "Filtrează →"}
+                  </span>
                 </div>
               </div>
             </div>
-          ) : (
-            <div>
+
+            {zonaSelectata && (
               <div className={styles.checklistNav}>
-                <button className={styles.btnBack} onClick={() => setZonaSelectata(null)}>
-                  ← Înapoi la panoul principal
+                <button
+                  className={styles.btnBack}
+                  onClick={() => setZonaSelectata(null)}
+                >
+                  ← Arată toate intervențiile
                 </button>
-                <h2 className={styles.zoneTitle}>{labelsZone[zonaSelectata]}</h2>
+                <h2 className={styles.zoneTitle}>Filtru: {zonaSelectata}</h2>
               </div>
+            )}
 
-              <InterventieList
-                interventii={interventiiFiltrate}
-                onToggle={handleToggle}
-                onDelete={handleDelete}
-              />
-            </div>
-          )
+            <InterventieList
+              interventii={interventiiFiltrate}
+              onToggle={handleToggle}
+              onDelete={handleDelete}
+            />
+          </div>
         )}
       </section>
     </div>

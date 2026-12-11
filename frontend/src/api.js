@@ -44,3 +44,7 @@ export function deleteInterventie(id) {
 export function getInterventie(id) {
   return request(`/interventii/${id}`);
 }
+
+export function getCategorii() {
+  return request("/categorii");
+}

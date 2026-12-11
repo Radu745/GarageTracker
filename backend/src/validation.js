@@ -1,6 +1,8 @@
+// Validare pe server: datele de la client nu sunt niciodată de încredere.
 export const TIPURI_INTERVENTIE = ["mentenanta", "diagnoza", "reparatie"];
 const TITLU_MAX = 100;
 
+// partial = true pentru PATCH (se verifică doar câmpurile trimise)
 export function valideazaInterventie(body, { partial = false } = {}) {
   const erori = [];
   const date = {};
@@ -34,19 +36,20 @@ export function valideazaInterventie(body, { partial = false } = {}) {
     date.stare = false;
   }
 
-  if (body.categorie !== undefined) {
-    if (typeof body.categorie !== "string") {
-      erori.push("categorie trebuie să fie text");
+  // null sau lipsă înseamnă fără categorie
+  if (!partial || body.categorie_id !== undefined) {
+    const c = body.categorie_id ?? null;
+    if (c !== null && (!Number.isInteger(c) || c <= 0)) {
+      erori.push("categorie_id trebuie să fie un id valid sau null");
     } else {
-      date.categorie = body.categorie.trim();
+      date.categorie_id = c;
     }
-  } else if (!partial) {
-    date.categorie = "";
   }
 
   return { erori, date };
 }
 
+// Id-urile din adresă vin ca text; se acceptă doar numere întregi pozitive
 export function parseId(value) {
   const id = Number(value);
   return Number.isInteger(id) && id > 0 ? id : null;

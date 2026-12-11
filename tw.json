@@ -2,5 +2,6 @@
   "resource": "interventii",
   "title": "titlu",
   "done": "stare",
-  "sample": { "categorie": "motor" }
+  "sample": { "eticheta": "reparatie", "categorie_id": 1 },
+  "categories": "categorii"
 }

@@ -256,3 +256,28 @@ curl -s -w ' -> %{http_code}\n' -X DELETE http://localhost:3001/interventii/13
 | S9-R5 | no CORS errors in the browser console | [backend/src/app.js](https://github.com/Radu745/GarageTracker/blob/main/backend/src/app.js) | open console |
 | S9-R6 | README Stage 9 section + AI log | [README.md](https://github.com/Radu745/GarageTracker/blob/main/README.md), [ai-log/etapa-09.md](https://github.com/Radu745/GarageTracker/blob/main/ai-log/etapa-09.md) | read |
 | S9-R7 | commit "Stage 9" pushed | [Stage 9 pushed](https://github.com/Radu745/GarageTracker/commit/b2366b54d4f8cfab4d9ba871a94fad0ddc2a748d) | commit history |
+
+## Etapa 10: MariaDB și CRUD complet
+Datele sunt mutate din memorie într-o bază de date relațională **MariaDB** rulată în Docker (`docker-compose.yml`), cu trei tabele (`users`, `categorii`, `interventii`), chei primare și străine (`ON DELETE CASCADE`, `ON DELETE SET NULL`). Backend-ul folosește un pool de conexiuni (`mysql2/promise`), interogări parametrizate (`?`) și un `LEFT JOIN` care aduce numele categoriei pentru fiecare intervenție. Operația de modificare este disponibilă din pagina de detaliu, completând CRUD-ul din interfață.
+
+### Cum se rulează
+```bash
+cp .env.example .env
+docker compose up -d
+
+cd backend && cp .env.example .env && npm install && npm run dev   # terminal 1, port 3001
+cd frontend && npm install && npm run dev                          # terminal 2, port 5173
+```
+
+## Stadiul proiectului
+- [x] **Etapa 1:** Mockup static (HTML și CSS)
+- [x] **Etapa 2:** Logica de prelucrare a datelor (JavaScript)
+- [x] **Etapa 3:** Inițializarea proiectului React utilizând Vite
+- [x] **Etapa 4:** Crearea componentelor de interfață în React
+- [x] **Etapa 5:** Stare locală și evenimente
+- [x] **Etapa 6:** date de la un mock API
+- [x] **Stage 7:** form and validation
+- [x] **Stage 8:** routing and detail page
+- [x] **Etapa 9:** Backend propriu cu Express
+- [x] **Etapa 10:** MariaDB și CRUD complet
+- [ ] **Etapa 11:** Autentificare cu JWT

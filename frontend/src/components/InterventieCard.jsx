@@ -28,6 +28,9 @@ export default function InterventieCard({ interventie, onToggle, onDelete }) {
           <span className={`badge badge-${interventie.eticheta}`}>
             Tip: {ETICHETE_TIP[interventie.eticheta] || interventie.eticheta}
           </span>
+          {interventie.categorie_nume && (
+            <span className={styles.categorie}>{interventie.categorie_nume}</span>
+          )}
         </div>
       </div>
 
