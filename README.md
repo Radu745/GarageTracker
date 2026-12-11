@@ -314,3 +314,17 @@ Conturi demo: `ana@garagetracker.local` și `bogdan@garagetracker.local`, parol�
 - [x] **Etapa 10:** MariaDB și CRUD complet
 - [x] **Etapa 11:** Autentificare cu JWT
 - [ ] **Etapa 12:** Docker Compose
+
+## Etapa 11: Checklist
+
+| ID | Requirement | Where (permalink) | How to check |
+| :--- | :--- | :--- | :--- |
+| S11-R1 | register creates an account; password stored only as a bcrypt hash | [backend/src/routes/auth.js#L27-L54](https://github.com/Radu745/GarageTracker/blob/5702d64c6c3f5176530e9b7477b6d4802311492f/backend/src/routes/auth.js#L27-L54) | `SELECT parola_hash FROM users` |
+| S11-R2 | wrong login returns 401 with a message that does not say what was wrong | [backend/src/routes/auth.js#L57-L74](https://github.com/Radu745/GarageTracker/blob/5702d64c6c3f5176530e9b7477b6d4802311492f/backend/src/routes/auth.js#L57-L74) | wrong password, unknown email |
+| S11-R3 | protected route returns 401 without token | [backend/src/app.js#L19](https://github.com/Radu745/GarageTracker/blob/5702d64c6c3f5176530e9b7477b6d4802311492f/backend/src/app.js#L19), [backend/src/middleware/auth.js](https://github.com/Radu745/GarageTracker/blob/5702d64c6c3f5176530e9b7477b6d4802311492f/backend/src/middleware/auth.js) | curl without header |
+| S11-R4 | two users see different lists | [backend/src/routes/interventii.js#L48-L54](https://github.com/Radu745/GarageTracker/blob/5702d64c6c3f5176530e9b7477b6d4802311492f/backend/src/routes/interventii.js#L48-L54) | log in as Ana, then Bogdan |
+| S11-R5 | another user's item gives 404 on read, update and delete | [backend/src/routes/interventii.js#L32-L45](https://github.com/Radu745/GarageTracker/blob/5702d64c6c3f5176530e9b7477b6d4802311492f/backend/src/routes/interventii.js#L32-L45) | curl with Ana's token on Bogdan's id |
+| S11-R6 | `user_id` comes only from `req.user.id` | [backend/src/routes/interventii.js](https://github.com/Radu745/GarageTracker/blob/5702d64c6c3f5176530e9b7477b6d4802311492f/backend/src/routes/interventii.js) | search for `DEMO_USER_ID`, `req.body.user_id` |
+| S11-R7 | refresh keeps the session, logout closes it | [frontend/src/auth/AuthContext.jsx#L11-L25](https://github.com/Radu745/GarageTracker/blob/5702d64c6c3f5176530e9b7477b6d4802311492f/frontend/src/auth/AuthContext.jsx#L11-L25) | refresh, then Ieșire |
+| S11-R8 | README Stage 11 section + AI log | [README.md](https://github.com/Radu745/GarageTracker/blob/5702d64c6c3f5176530e9b7477b6d4802311492f/README.md), [ai-log/etapa-11.md](https://github.com/Radu745/GarageTracker/blob/5702d64c6c3f5176530e9b7477b6d4802311492f/ai-log/etapa-11.md) | read |
+| S11-R9 | commit "Stage 11" pushed | [Stage 11 pushed](https://github.com/Radu745/GarageTracker/commit/5702d64c6c3f5176530e9b7477b6d4802311492f) | commit history |
