@@ -286,12 +286,12 @@ cd frontend && npm install && npm run dev                          # terminal 2,
 
 | ID | Requirement | Where (permalink) | How to check |
 | :--- | :--- | :--- | :--- |
-| S10-R1 | three tables with primary and foreign keys | [database/schema.sql#L13-L39](https://github.com/Radu745/GarageTracker/blob/<COMMIT_HASH>/database/schema.sql#L13-L39) | read |
-| S10-R2 | data survives server and container restart | [docker-compose.yml#L17-L28](https://github.com/Radu745/GarageTracker/blob/<COMMIT_HASH>/docker-compose.yml#L17-L28) | restart, refresh |
-| S10-R3 | list shows the category name via JOIN | [backend/src/routes/interventii.js#L11-L16](https://github.com/Radu745/GarageTracker/blob/<COMMIT_HASH>/backend/src/routes/interventii.js#L11-L16) | open the list |
-| S10-R4 | add, edit, toggle, delete from the UI | [InterventieDetaliuPage.jsx#L45-L59](https://github.com/Radu745/GarageTracker/blob/<COMMIT_HASH>/frontend/src/pages/InterventieDetaliuPage.jsx#L45-L59) | try each |
-| S10-R5 | no SQL built from client values | [backend/src/routes/interventii.js](https://github.com/Radu745/GarageTracker/blob/<COMMIT_HASH>/backend/src/routes/interventii.js) | search for `${` in queries |
-| S10-R6 | .env not on GitHub, app user is not root | [.gitignore](https://github.com/Radu745/GarageTracker/blob/<COMMIT_HASH>/.gitignore), [backend/.env.example](https://github.com/Radu745/GarageTracker/blob/<COMMIT_HASH>/backend/.env.example) | repo file list |
-| S10-R7 | compose up starts the DB, down -v resets it | [docker-compose.yml](https://github.com/Radu745/GarageTracker/blob/<COMMIT_HASH>/docker-compose.yml) | run both |
-| S10-R8 | README Stage 10 section + AI log | [README.md](https://github.com/Radu745/GarageTracker/blob/<COMMIT_HASH>/README.md), [ai-log/etapa-10.md](https://github.com/Radu745/GarageTracker/blob/<COMMIT_HASH>/ai-log/etapa-10.md) | read |
+| S10-R1 | three tables with primary and foreign keys | [database/schema.sql#L13-L39](https://github.com/Radu745/GarageTracker/blob/483366a4429a79ee0a82f169403992ee2b044176/database/schema.sql#L13-L39) | read |
+| S10-R2 | data survives server and container restart | [docker-compose.yml#L17-L28](https://github.com/Radu745/GarageTracker/blob/483366a4429a79ee0a82f169403992ee2b044176/docker-compose.yml#L17-L28) | restart, refresh |
+| S10-R3 | list shows the category name via JOIN | [backend/src/routes/interventii.js#L11-L16](https://github.com/Radu745/GarageTracker/blob/483366a4429a79ee0a82f169403992ee2b044176/backend/src/routes/interventii.js#L11-L16) | open the list |
+| S10-R4 | add, edit, toggle, delete from the UI | [InterventieDetaliuPage.jsx#L45-L59](https://github.com/Radu745/GarageTracker/blob/483366a4429a79ee0a82f169403992ee2b044176/frontend/src/pages/InterventieDetaliuPage.jsx#L45-L59) | try each |
+| S10-R5 | no SQL built from client values | [backend/src/routes/interventii.js](https://github.com/Radu745/GarageTracker/blob/483366a4429a79ee0a82f169403992ee2b044176/backend/src/routes/interventii.js) | search for `${` in queries |
+| S10-R6 | .env not on GitHub, app user is not root | [.gitignore](https://github.com/Radu745/GarageTracker/blob/483366a4429a79ee0a82f169403992ee2b044176/.gitignore), [backend/.env.example](https://github.com/Radu745/GarageTracker/blob/483366a4429a79ee0a82f169403992ee2b044176/backend/.env.example) | repo file list |
+| S10-R7 | compose up starts the DB, down -v resets it | [docker-compose.yml](https://github.com/Radu745/GarageTracker/blob/483366a4429a79ee0a82f169403992ee2b044176/docker-compose.yml) | run both |
+| S10-R8 | README Stage 10 section + AI log | [README.md](https://github.com/Radu745/GarageTracker/blob/483366a4429a79ee0a82f169403992ee2b044176/README.md), [ai-log/etapa-10.md](https://github.com/Radu745/GarageTracker/blob/483366a4429a79ee0a82f169403992ee2b044176/ai-log/etapa-10.md) | read |
 | S10-R9 | commit "Stage 10" pushed | [Stage 10 pushed](https://github.com/Radu745/GarageTracker/commit/483366a4429a79ee0a82f169403992ee2b044176) | commit history |
