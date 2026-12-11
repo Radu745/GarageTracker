@@ -41,18 +41,22 @@ CREATE TABLE interventii (
 -- Date inițiale
 INSERT INTO categorii (nume) VALUES ('Motor'), ('Roți'), ('Electrică');
 
--- Etapa 10: utilizator demo; autentificarea vine în Etapa 11
-INSERT INTO users (id, nume, email, parola_hash)
-VALUES (1, 'Utilizator Demo', 'demo@garagetracker.local', 'not-set-until-s11');
+-- Utilizatori demo, parola pentru amândoi: parola123 (hash bcrypt, cost 10)
+INSERT INTO users (id, nume, email, parola_hash) VALUES
+  (1, 'Ana Demo', 'ana@garagetracker.local',
+   '$2b$10$38Brbut..6M0lyFNnwhnceg0weEUYqWZAvdTRh9QqL5v7dGPOtxVG'),
+  (2, 'Bogdan Demo', 'bogdan@garagetracker.local',
+   '$2b$10$.3Y75cdx2GlFhbRKeM2cJ.x2zmAaKIJTfWayHPQiVKO24c.J6yMXa');
 
+-- Elemente diferite pentru fiecare utilizator, ca separarea datelor să se vadă
 INSERT INTO interventii (user_id, categorie_id, titlu, stare, eticheta) VALUES
   (1, 1, 'Schimb ulei și filtre', FALSE, 'mentenanta'),
   (1, 1, 'Înlocuire bujii și verificare instalație GPL', TRUE, 'mentenanta'),
-  (1, 1, 'Identificare și înlocuire furtunuri vacuum', FALSE, 'reparatie'),
   (1, 2, 'Echilibrare roți și presiune', TRUE, 'mentenanta'),
-  (1, 2, 'Înlocuire plăcuțe și discuri frână față', FALSE, 'reparatie'),
-  (1, 2, 'Verificare geometrie și amortizoare', FALSE, 'diagnoza'),
   (1, 3, 'Verificare baterie și alternator', FALSE, 'diagnoza'),
   (1, 3, 'Scanare module de control cu VCDS', TRUE, 'diagnoza'),
-  (1, 3, 'Înlocuire senzor ABS dreapta față', FALSE, 'reparatie'),
-  (1, NULL, 'Verificare trusă medicală și stingător', FALSE, 'mentenanta');
+  (2, 1, 'Identificare și înlocuire furtunuri vacuum', FALSE, 'reparatie'),
+  (2, 2, 'Înlocuire plăcuțe și discuri frână față', FALSE, 'reparatie'),
+  (2, 2, 'Verificare geometrie și amortizoare', FALSE, 'diagnoza'),
+  (2, 3, 'Înlocuire senzor ABS dreapta față', FALSE, 'reparatie'),
+  (2, NULL, 'Verificare trusă medicală și stingător', FALSE, 'mentenanta');

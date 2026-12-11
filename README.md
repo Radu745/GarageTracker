@@ -295,3 +295,22 @@ cd frontend && npm install && npm run dev                          # terminal 2,
 | S10-R7 | compose up starts the DB, down -v resets it | [docker-compose.yml](https://github.com/Radu745/GarageTracker/blob/483366a4429a79ee0a82f169403992ee2b044176/docker-compose.yml) | run both |
 | S10-R8 | README Stage 10 section + AI log | [README.md](https://github.com/Radu745/GarageTracker/blob/483366a4429a79ee0a82f169403992ee2b044176/README.md), [ai-log/etapa-10.md](https://github.com/Radu745/GarageTracker/blob/483366a4429a79ee0a82f169403992ee2b044176/ai-log/etapa-10.md) | read |
 | S10-R9 | commit "Stage 10" pushed | [Stage 10 pushed](https://github.com/Radu745/GarageTracker/commit/483366a4429a79ee0a82f169403992ee2b044176) | commit history |
+
+## Etapa 11: Autentificare (JWT)
+Aplicația include înregistrare, autentificare și ieșire din cont, cu parole salvate exclusiv ca hash `bcrypt` (cost 10) și token-uri **JWT**. Rutele `/interventii` sunt protejate pe server prin middleware-ul `requireAuth`, iar fiecare interogare filtrează strict după `req.user.id` extras din token, niciodată din corpul cererii.
+
+Conturi demo: `ana@garagetracker.local` și `bogdan@garagetracker.local`, parolă `parola123`.
+
+## Stadiul proiectului
+- [x] **Etapa 1:** Mockup static (HTML și CSS)
+- [x] **Etapa 2:** Logica de prelucrare a datelor (JavaScript)
+- [x] **Etapa 3:** Inițializarea proiectului React utilizând Vite
+- [x] **Etapa 4:** Crearea componentelor de interfață în React
+- [x] **Etapa 5:** Stare locală și evenimente
+- [x] **Etapa 6:** date de la un mock API
+- [x] **Stage 7:** form and validation
+- [x] **Stage 8:** routing and detail page
+- [x] **Etapa 9:** Backend propriu cu Express
+- [x] **Etapa 10:** MariaDB și CRUD complet
+- [x] **Etapa 11:** Autentificare cu JWT
+- [ ] **Etapa 12:** Docker Compose
