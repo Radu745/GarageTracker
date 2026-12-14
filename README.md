@@ -328,3 +328,28 @@ Conturi demo: `ana@garagetracker.local` și `bogdan@garagetracker.local`, parol�
 | S11-R7 | refresh keeps the session, logout closes it | [frontend/src/auth/AuthContext.jsx#L11-L25](https://github.com/Radu745/GarageTracker/blob/5702d64c6c3f5176530e9b7477b6d4802311492f/frontend/src/auth/AuthContext.jsx#L11-L25) | refresh, then Ieșire |
 | S11-R8 | README Stage 11 section + AI log | [README.md](https://github.com/Radu745/GarageTracker/blob/5702d64c6c3f5176530e9b7477b6d4802311492f/README.md), [ai-log/etapa-11.md](https://github.com/Radu745/GarageTracker/blob/5702d64c6c3f5176530e9b7477b6d4802311492f/ai-log/etapa-11.md) | read |
 | S11-R9 | commit "Stage 11" pushed | [Stage 11 pushed](https://github.com/Radu745/GarageTracker/commit/5702d64c6c3f5176530e9b7477b6d4802311492f) | commit history |
+
+## Etapa 12: Containerizare (Docker Compose)
+Întreaga aplicație pornește cu o singură comandă: **nginx** servește frontend-ul compilat (build multi-stage, fără Node în imaginea finală), **Node/Express** rulează API-ul (ca `USER node`, cu reîncercări la conectarea la bază), iar **MariaDB** păstrează datele în volumul persistent `db_data`.
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+Aplicație: `http://localhost:8080` · API: `http://localhost:3001`
+
+## Stadiul proiectului
+- [x] **Etapa 1:** Mockup static (HTML și CSS)
+- [x] **Etapa 2:** Logica de prelucrare a datelor (JavaScript)
+- [x] **Etapa 3:** Inițializarea proiectului React utilizând Vite
+- [x] **Etapa 4:** Crearea componentelor de interfață în React
+- [x] **Etapa 5:** Stare locală și evenimente
+- [x] **Etapa 6:** date de la un mock API
+- [x] **Stage 7:** form and validation
+- [x] **Stage 8:** routing and detail page
+- [x] **Etapa 9:** Backend propriu cu Express
+- [x] **Etapa 10:** MariaDB și CRUD complet
+- [x] **Etapa 11:** Autentificare cu JWT
+- [x] **Etapa 12:** Containerizare (Docker Compose)
+- [ ] **Etapa 13:** Prezentare finală
